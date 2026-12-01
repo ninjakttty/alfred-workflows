@@ -24,6 +24,11 @@ Alfred workflows by **Yuri Parsons** — [ninjakitty.net](https://www.ninjakitty
 
   ![Open URL in Browser](open-url-in-browser/screenshots/preview.jpg)
 
+- [Open Path](openpath/README.md)
+
+  ![Open Path](openpath/screenshots/preview.png)
+
+
 - [Weather](weather/README.md): current conditions, hourly and three-day forecasts.
 
   ![Weather](weather/screenshots/forecast.jpg)

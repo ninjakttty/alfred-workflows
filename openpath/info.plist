@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>net.ninjakitty.openpath</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>path-filter</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>open-action</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Yuri Parsons</string>
+	<key>description</key>
+	<string>Open a typed path in iTerm or Finder.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Open Path</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>openpath</string>
+				<key>queuedelaycustom</key>
+				<integer>100</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runmodemode</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>/usr/bin/python3 openpath.py "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Enter a file or folder path</string>
+				<key>title</key>
+				<string>Open Path</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>path-filter</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>/usr/bin/python3 openpath.py --open "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>open-action</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string># Open Path
+
+Type `openpath ` followed by a file or folder path, then choose **Open in iTerm** or **Open in Finder**.
+
+Paths can contain spaces without escaping or quotes, for example:
+
+```text
+openpath ~/Library/Application Support/Hazel
+```
+
+For files, iTerm opens the containing folder in a new tab and Finder reveals the file. For folders, both open that folder. iTerm creates a window if needed. If a file is missing but its containing folder exists, both choices open that folder. If neither exists, Alfred shows a non-actionable error.
+
+Use absolute paths or `~/` paths. Paths are treated literally; shell commands, variables and wildcards are not evaluated. This workflow accepts typed or pasted paths only.
+
+Requires Alfred with Powerpack and iTerm2. macOS may request permission for Alfred to control iTerm.
+
+Author: Yuri Parsons • https://www.ninjakitty.net
+</string>
+	<key>uidata</key>
+	<dict>
+		<key>open-action</key>
+		<dict>
+			<key>xpos</key>
+			<integer>340</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>path-filter</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+	</dict>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://www.ninjakitty.net</string>
+</dict>
+</plist>
