@@ -2,6 +2,10 @@
 
 Alfred workflows by **Yuri Parsons** — [ninjakitty.net](https://www.ninjakitty.net).
 
+- [Brewup](brewup/README.md)
+
+  ![Brewup](brewup/screenshots/preview.png)
+
 - [Fast City Time](city-time/README.md): fast city times, country search, and favourites.
 
   ![Fast City Time](city-time/screenshots/preview.jpg)
@@ -23,6 +27,11 @@ Alfred workflows by **Yuri Parsons** — [ninjakitty.net](https://www.ninjakitty
 - [Open URL in Browser](open-url-in-browser/README.md): open a URL in a new Chrome window.
 
   ![Open URL in Browser](open-url-in-browser/screenshots/preview.jpg)
+
+- [Open Path](openpath/README.md)
+
+  ![Open Path](openpath/screenshots/preview.png)
+
 
 - [Weather](weather/README.md): current conditions, hourly and three-day forecasts.
 
