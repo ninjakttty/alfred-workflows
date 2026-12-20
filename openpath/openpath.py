@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -11,6 +12,9 @@ def normalize_path(query):
     path = os.path.expanduser(query)
     if not os.path.exists(path):
         path = os.path.expanduser(query.strip())
+    if not os.path.exists(path):
+        # Decode pasted shell escapes without evaluating shell expressions.
+        path = os.path.expanduser(re.sub(r'\\(.)', r'\1', query.strip()))
     if not os.path.isabs(path):
         raise ValueError('Enter an absolute path or a path beginning with ~/')
     if not os.path.exists(path):

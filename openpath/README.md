@@ -8,6 +8,8 @@ Paths can contain spaces without escaping or quotes, for example:
 openpath ~/Library/Application Support/Hazel
 ```
 
+Shell-style backslash escapes are also accepted, for example `openpath \~/temp/hello\ world/gohere`. Existing literal paths take precedence over decoding escapes.
+
 For files, iTerm opens the containing folder in a new tab and Finder reveals the file. For folders, both open that folder. iTerm creates a window if needed. If a file is missing but its containing folder exists, both choices open that folder. If neither exists, Alfred shows a non-actionable error.
 
 Use absolute paths or `~/` paths. Paths are treated literally; shell commands, variables and wildcards are not evaluated. This workflow accepts typed or pasted paths only.

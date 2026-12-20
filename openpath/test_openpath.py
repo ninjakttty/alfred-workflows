@@ -26,6 +26,26 @@ class PathTests(unittest.TestCase):
                     openpath.open_path(items[0]['arg'])
                     run.assert_called_once_with(['/usr/bin/osascript', 'open-iterm.applescript', str(folder)], check=True)
 
+    def test_escaped_paths(self):
+        with tempfile.TemporaryDirectory(prefix='Open Path ') as tmp:
+            folder = Path(tmp) / "hello world 'quotes' $HOME; café"
+            folder.mkdir()
+            escaped = ''.join('\\' + char if char in " \\'\"$;" else char
+                              for char in str(folder))
+            self.assertEqual(openpath.normalize_path(escaped), str(folder))
+            self.assertEqual(openpath.normalize_path(escaped + '/missing'), str(folder))
+            with patch('openpath.os.path.expanduser', side_effect=lambda path: path.replace('~/', tmp + '/', 1)):
+                child = Path(tmp) / 'hello world'
+                child.mkdir()
+                self.assertEqual(openpath.normalize_path(r'\~/hello\ world'), str(child))
+
+    def test_existing_backslash_names_take_precedence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            literal = Path(tmp) / r'hello\ world'
+            literal.mkdir()
+            (Path(tmp) / 'hello world').mkdir()
+            self.assertEqual(openpath.normalize_path(str(literal)), str(literal))
+
     def test_home_and_invalid_paths(self):
         self.assertEqual(openpath.normalize_path('~/Library/Application Support'), str(Path.home() / 'Library/Application Support'))
         for query in ('', '/no-such-openpath-folder/file.txt', 'relative/path'):
