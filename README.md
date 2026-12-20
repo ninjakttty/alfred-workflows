@@ -2,6 +2,10 @@
 
 Alfred workflows by **Yuri Parsons** — [ninjakitty.net](https://www.ninjakitty.net).
 
+- [Brewup](brewup/README.md)
+
+  ![Brewup](brewup/screenshots/preview.png)
+
 - [Fast City Time](city-time/README.md): fast city times, country search, and favourites.
 
   ![Fast City Time](city-time/screenshots/preview.jpg)

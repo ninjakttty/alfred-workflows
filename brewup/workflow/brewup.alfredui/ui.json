@@ -1,0 +1,135 @@
+{
+  "bundleid": "net.ninjakitty.brewup",
+  "iconpath": "../icon.png",
+  "pulse": {
+    "src": "scripts/brewup.py",
+    "args": [
+      "poll"
+    ],
+    "interval": 0.75
+  },
+  "window": {
+    "title": "Brewup",
+    "padding": 20,
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 12,
+      "events": [
+        {
+          "triggers": "preload",
+          "action": {
+            "type": "script",
+            "src": "scripts/brewup.py",
+            "args": [
+              "poll"
+            ]
+          }
+        }
+      ],
+      "components": [
+        {
+          "type": "view",
+          "layout": "inline",
+          "direction": "vertical",
+          "spacing": 8,
+          "constraints": {
+            "region": "top"
+          },
+          "components": [
+            {
+              "type": "label",
+              "text": "Brewup",
+              "font": {
+                "size": 24,
+                "weight": "bold"
+              }
+            },
+            {
+              "type": "label",
+              "text": "Update \u2192 Upgrade \u2192 Cleanup",
+              "colour": "secondaryLabelColor"
+            },
+            {
+              "id": "status",
+              "type": "label",
+              "text": "Ready to update Homebrew",
+              "linebreak": "wordwrap"
+            },
+            {
+              "id": "progress",
+              "type": "progress",
+              "progress": 0,
+              "thickness": 4
+            }
+          ]
+        },
+        {
+          "id": "output",
+          "type": "textarea",
+          "editable": false,
+          "selectable": true,
+          "font": {
+            "monospaced": true,
+            "size": 11
+          },
+          "disableallsubstitutions": true,
+          "behaviour": {
+            "mode": "replace",
+            "scroll": "end"
+          },
+          "constraints": {
+            "region": "centre",
+            "size": {
+              "height": 240
+            }
+          },
+          "text": "Loading\u2026"
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "constraints": {
+            "region": "bottom"
+          },
+          "components": [
+            {
+              "type": "label",
+              "text": "Keeps running when Alfred closes. Reopen brewup to check.",
+              "font": {
+                "size": 10
+              },
+              "colour": "secondaryLabelColor",
+              "linebreak": "wordwrap",
+              "constraints": {
+                "region": "centre"
+              }
+            },
+            {
+              "id": "run",
+              "type": "button",
+              "text": "Run",
+              "shortcut": "\u2318\u21a9",
+              "constraints": {
+                "region": "right"
+              },
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/brewup.py",
+                    "args": [
+                      "start"
+                    ],
+                    "async": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
